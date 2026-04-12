@@ -24,8 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'gesture_control_node = gesture_control.node:main',
-            'manual_control_gui = gesture_control.manual_control_gui:main'
+            'gesture_control_node = gesture_control.node:main'
         ],
     },
 )

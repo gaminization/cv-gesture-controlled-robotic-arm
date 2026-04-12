@@ -1,0 +1,84 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 78
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /MotionPlanning1
+      Splitter Ratio: 0.5
+    Tree Height: 549
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: moveit_rviz_plugin/MotionPlanning
+      Enabled: true
+      Move Group Hub: arm
+      Name: MotionPlanning
+      Planning Metrics:
+        Compute Weight Limit: true
+        Exploration Fraction: 0.5
+        Max Iterations: 64
+        Max Step Size: 0.1
+      Robot Description: robot_description
+      Scene Geometry:
+        Scene Alpha: 1
+        Scene Color: 50; 230; 50
+        Scene Display Time: 0.2
+        Show Robot Collision: false
+        Show Robot Visual: true
+      Trajectory Visualization:
+        Show Robot Collision: false
+        Show Robot Visual: true
+        Show Trail: false
+        Trajectory Topic: /display_planned_path
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_link
+    Frame Rate: 30
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 800
+  Width: 1200
+Views:
+  Current:
+    Class: rviz_default_plugins/Orbit
+    Distance: 1.5
+    Enable Stereo Rendering:
+      Stereo Eye Separation: 0.05999999865889549
+      Stereo Focal Distance: 1
+      Swap Stereo Eyes: false
+      Value: false
+    Focal Point:
+      X: 0
+      Y: 0
+      Z: 0.2
+    Focal Shape Fixed Size: true
+    Focal Shape Size: 0.05000000074505806
+    Invert Z Axis: false
+    Name: Current View
+    Near Clip Distance: 0.009999999776482582
+    Pitch: 0.3
+    Target Frame: <Fixed Frame>
+    Value: Orbit (rviz)
+    Yaw: 0.785
