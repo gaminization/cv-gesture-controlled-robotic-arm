@@ -24,7 +24,10 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'gesture_control_node = gesture_control.node:main'
+            'gesture_control_node = gesture_control.node:main',
+            'fusion_node = gesture_control.fusion_node:main',
+            'voice_node = gesture_control.voice_node:main',
+            'vr_stub_node = gesture_control.vr_stub_node:main'
         ],
     },
 )
