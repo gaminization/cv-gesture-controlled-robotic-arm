@@ -87,8 +87,8 @@ $$\theta_{\text{smoothed}}[t] = \alpha \cdot \theta_{\text{raw}}[t] + (1 - \alph
 ### 2-Link Planar Analytical IK Solver
 For Cartesian end-effector positioning in the vertical plane ($R = \sqrt{X^2 + Y^2}$, $Z_{\text{adj}} = Z - L_{\text{base}}$), shoulder ($\theta_1$) and elbow ($\theta_2$) angles are calculated using the Law of Cosines ($L_1 = 0.14\text{ m}, L_2 = 0.12\text{ m}$):
 
-$$\theta_{\text{base}} = \operatorname{atan2}(Y, X)$$
-$$\alpha = \arccos\left(\frac{L_1^2 + d^2 - L_2^2}{2 L_1 d}\right), \quad \beta = \operatorname{atan2}(Z_{\text{adj}}, R)$$
+$$\theta_{\text{base}} = \text{atan2}(Y, X)$$
+$$\alpha = \arccos\left(\frac{L_1^2 + d^2 - L_2^2}{2 L_1 d}\right), \quad \beta = \text{atan2}(Z_{\text{adj}}, R)$$
 $$\theta_{\text{shoulder}} = \frac{\pi}{2} - (\alpha + \beta)$$
 $$\theta_{\text{elbow}} = \pi - \arccos\left(\frac{L_1^2 + L_2^2 - d^2}{2 L_1 L_2}\right)$$
 

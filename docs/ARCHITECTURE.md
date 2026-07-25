@@ -54,7 +54,7 @@ MediaPipe extracts 21 3D landmarks $(x, y, z)$ normalized to $[0.0, 1.0]$. The n
 ### 2.2 Feature Mapping Equations
 Each joint angle $\theta_i$ is mapped linearly from input domain $[in_{\min}, in_{\max}]$ to joint limit domain $[out_{\min}, out_{\max}]$ using:
 
-$$f(x, in_{\min}, in_{\max}, out_{\min}, out_{\max}) = \operatorname{clamp}\left(\frac{(x - in_{\min}) \cdot (out_{\max} - out_{\min})}{in_{\max} - in_{\min}} + out_{\min}, \, out_{\min}, \, out_{\max}\right)$$
+$$f(x, in_{\min}, in_{\max}, out_{\min}, out_{\max}) = \text{clamp}\left(\frac{(x - in_{\min}) \cdot (out_{\max} - out_{\min})}{in_{\max} - in_{\min}} + out_{\min}, \, out_{\min}, \, out_{\max}\right)$$
 
 #### Joint Mapping Rules:
 1. **Base Yaw ($\theta_0$)**: Mapped from Wrist X coordinate:
@@ -103,13 +103,13 @@ When a target Cartesian pose $(X, Y, Z)$ is published to `/ik_target_pose`, the 
 
 #### Derivation Steps:
 1. **Base Yaw Angle ($\theta_0$)**:
-   $$\theta_{\text{base}} = \operatorname{atan2}(Y, X)$$
+   $$\theta_{\text{base}} = \text{atan2}(Y, X)$$
 2. **Planar Distance ($R$) & Height ($Z_{\text{adj}}$)**:
    $$R = \sqrt{X^2 + Y^2}, \quad Z_{\text{adj}} = Z - Z_{\text{base}}$$
    $$d = \sqrt{R^2 + Z_{\text{adj}}^2}$$
    *Reachable Workspace Limit Enforcer*: If $d > (L_1 + L_2)$, set $d = L_1 + L_2 - 0.001\text{ m}$.
 3. **Shoulder Angle ($\theta_{\text{shoulder}}$)**:
-   $$\alpha = \arccos\left(\frac{L_1^2 + d^2 - L_2^2}{2 \cdot L_1 \cdot d}\right), \quad \beta = \operatorname{atan2}(Z_{\text{adj}}, R)$$
+   $$\alpha = \arccos\left(\frac{L_1^2 + d^2 - L_2^2}{2 \cdot L_1 \cdot d}\right), \quad \beta = \text{atan2}(Z_{\text{adj}}, R)$$
    $$\theta_{\text{shoulder}} = \frac{\pi}{2} - (\alpha + \beta)$$
 4. **Elbow Angle ($\theta_{\text{elbow}}$)**:
    $$\gamma = \arccos\left(\frac{L_1^2 + L_2^2 - d^2}{2 \cdot L_1 \cdot L_2}\right)$$
