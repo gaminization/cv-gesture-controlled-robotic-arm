@@ -60,11 +60,11 @@ $$f(x, in_{\min}, in_{\max}, out_{\min}, out_{\max}) = \text{clamp}\left(\frac{(
 1. **Base Yaw ($\theta_0$)**: Mapped from Wrist X coordinate:
    $$\theta_0 = f(\text{wrist.x}, 0.2, 0.8, -\pi/2, +\pi/2)$$
 2. **Shoulder Pitch ($\theta_1$)**: Mapped from Index Finger Tip Y coordinate:
-   $$\theta_1 = f(\text{index\_tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
+   $$\theta_1 = f(\text{index}\_\text{tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
 3. **Elbow Pitch ($\theta_2$)**: Mapped from Middle Finger Tip Y coordinate:
-   $$\theta_2 = f(\text{middle\_tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
+   $$\theta_2 = f(\text{middle}\_\text{tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
 4. **Wrist Pitch ($\theta_3$)**: Mapped from Ring Finger Tip Y coordinate:
-   $$\theta_3 = f(\text{ring\_tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
+   $$\theta_3 = f(\text{ring}\_\text{tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
 5. **Gripper Pinch ($\theta_4$)**: Mapped from Euclidean distance between Thumb Tip and Index Tip:
    $$d_{\text{pinch}} = \sqrt{(\text{thumb.x} - \text{index.x})^2 + (\text{thumb.y} - \text{index.y})^2}$$
    $$\theta_4 = f(d_{\text{pinch}}, 0.05, 0.3, 0.0, 0.5)$$
