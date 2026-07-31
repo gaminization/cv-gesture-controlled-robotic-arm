@@ -10,26 +10,26 @@ The system operates as a distributed ROS 2 pipeline, separating vision sensing f
 
 ```mermaid
 graph TB
-    subgraph Vision Layer [Vision Layer - Python / OpenCV / MediaPipe]
+    subgraph Vision["Vision Layer - Python / OpenCV / MediaPipe"]
         Cam[Monocular RGB Camera] --> CVProc[OpenCV Frame Ingestion & Mirroring]
         CVProc --> MP[MediaPipe Hands 21-Landmark Extractor]
         MP --> Map[Linear Feature Mapping to Joint Angles]
         Map --> EMA[Exponential Moving Average EMA Filter]
-        EMA --> PubTarget[/target_joint_angles <br/> sensor_msgs/msg/JointState]
+        EMA --> PubTarget["/target_joint_angles <br/> sensor_msgs/msg/JointState"]
     end
 
-    subgraph Control Layer [Control & Kinematics Layer - C++]
+    subgraph Control["Control & Kinematics Layer - C++"]
         PubTarget --> SubTarget[Joint Angle Subscriber]
-        IKPose[/ik_target_pose <br/> geometry_msgs/msg/Pose] --> IKEngine[2-Link Analytical IK Solver]
+        IKPose["/ik_target_pose <br/> geometry_msgs/msg/Pose"] --> IKEngine[2-Link Analytical IK Solver]
         SubTarget --> TrajGen[Trajectory Generator 200ms Interpolation]
         IKEngine --> TrajGen
-        TrajGen --> PubTraj[/arm_controller/joint_trajectory <br/> trajectory_msgs/msg/JointTrajectory]
+        TrajGen --> PubTraj["/arm_controller/joint_trajectory <br/> trajectory_msgs/msg/JointTrajectory"]
     end
 
-    subgraph Simulation Layer [Physics & Hardware Layer - Gazebo / ros2_control]
+    subgraph Simulation["Physics & Hardware Layer - Gazebo / ros2_control"]
         PubTraj --> ROS2Control[ros2_control Controller Manager]
         ROS2Control --> Gazebo[Gazebo Ignition / Classic Physics Engine]
-        Gazebo --> Feedback[/joint_states <br/> sensor_msgs/msg/JointState]
+        Gazebo --> Feedback["/joint_states <br/> sensor_msgs/msg/JointState"]
         Feedback --> SubTarget
     end
 ```
@@ -54,20 +54,20 @@ MediaPipe extracts 21 3D landmarks $(x, y, z)$ normalized to $[0.0, 1.0]$. The n
 ### 2.2 Feature Mapping Equations
 Each joint angle $\theta_i$ is mapped linearly from input domain $[in_{\min}, in_{\max}]$ to joint limit domain $[out_{\min}, out_{\max}]$ using:
 
-$$f(x, in_{\min}, in_{\max}, out_{\min}, out_{\max}) = \text{clamp}\left(\frac{(x - in_{\min}) \cdot (out_{\max} - out_{\min})}{in_{\max} - in_{\min}} + out_{\min}, \, out_{\min}, \, out_{\max}\right)$$
+$$f(x, in_{\min}, in_{\max}, out_{\min}, out_{\max}) = \text{clamp}\left(\frac{(x - in_{\min}) \cdot (out_{\max} - out_{\min})}{in_{\max} - in_{\min}} + out_{\min}, out_{\min}, out_{\max}\right)$$
 
 #### Joint Mapping Rules:
 1. **Base Yaw ($\theta_0$)**: Mapped from Wrist X coordinate:
-   $$\theta_0 = f(\text{wrist.x}, \, 0.2, \, 0.8, \, -\pi/2, \, +\pi/2)$$
+   $$\theta_0 = f(\text{wrist.x}, 0.2, 0.8, -\pi/2, +\pi/2)$$
 2. **Shoulder Pitch ($\theta_1$)**: Mapped from Index Finger Tip Y coordinate:
-   $$\theta_1 = f(\text{index\_tip.y}, \, 0.1, \, 0.9, \, -\pi/2, \, +\pi/2)$$
+   $$\theta_1 = f(\text{index\_tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
 3. **Elbow Pitch ($\theta_2$)**: Mapped from Middle Finger Tip Y coordinate:
-   $$\theta_2 = f(\text{middle\_tip.y}, \, 0.1, \, 0.9, \, -\pi/2, \, +\pi/2)$$
+   $$\theta_2 = f(\text{middle\_tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
 4. **Wrist Pitch ($\theta_3$)**: Mapped from Ring Finger Tip Y coordinate:
-   $$\theta_3 = f(\text{ring\_tip.y}, \, 0.1, \, 0.9, \, -\pi/2, \, +\pi/2)$$
+   $$\theta_3 = f(\text{ring\_tip.y}, 0.1, 0.9, -\pi/2, +\pi/2)$$
 5. **Gripper Pinch ($\theta_4$)**: Mapped from Euclidean distance between Thumb Tip and Index Tip:
    $$d_{\text{pinch}} = \sqrt{(\text{thumb.x} - \text{index.x})^2 + (\text{thumb.y} - \text{index.y})^2}$$
-   $$\theta_4 = f(d_{\text{pinch}}, \, 0.05, \, 0.3, \, 0.0, \, 0.5)$$
+   $$\theta_4 = f(d_{\text{pinch}}, 0.05, 0.3, 0.0, 0.5)$$
 
 ### 2.3 Low-Pass Exponential Moving Average (EMA) Filter
 Raw webcam detection exhibits frame-to-frame noise. To maintain smooth physical arm motion, joint targets are passed through a first-order recursive filter with smoothing coefficient $\alpha = 0.2$:

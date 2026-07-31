@@ -12,7 +12,7 @@
 
 **A 5-DOF ROS 2 robotic manipulator system driven in real-time by computer vision hand gestures & inverse kinematics.**
 
-[Architecture](docs/ARCHITECTURE.md) • [Development](DEVELOPMENT.md) • [Timeline & Roadmap](docs/TIMELINE.md) • [Contributing](CONTRIBUTING.md) • [Changelog](CHANGELOG.md)
+[Architecture](docs/ARCHITECTURE.md) • [Development](DEVELOPMENT.md)
 
 </div>
 
@@ -151,10 +151,10 @@ ros2 launch bringup bringup.launch.py use_gui:=true
 ```mermaid
 graph TD
     SubCam[Webcam Feed] --> NodeGesture[gesture_control_node]
-    NodeGesture -- /target_joint_angles <br/> (sensor_msgs/JointState) --> NodeRobot[robot_control_node]
-    NodeIK[IK Target Publisher] -- /ik_target_pose <br/> (geometry_msgs/Pose) --> NodeRobot
-    NodeRobot -- /arm_controller/joint_trajectory <br/> (trajectory_msgs/JointTrajectory) --> Gazebo[Gazebo / ros2_control]
-    Gazebo -- /joint_states <br/> (sensor_msgs/JointState) --> NodeRobot
+    NodeGesture -- "/target_joint_angles <br/> (sensor_msgs/JointState)" --> NodeRobot[robot_control_node]
+    NodeIK[IK Target Publisher] -- "/ik_target_pose <br/> (geometry_msgs/Pose)" --> NodeRobot
+    NodeRobot -- "/arm_controller/joint_trajectory <br/> (trajectory_msgs/JointTrajectory)" --> Gazebo["Gazebo / ros2_control"]
+    Gazebo -- "/joint_states <br/> (sensor_msgs/JointState)" --> NodeRobot
 ```
 
 | Node Name | Package | Executable | Primary Responsibilities | Published Topics | Subscribed Topics |
@@ -171,12 +171,8 @@ graph TD
 cv-gesture-controlled-robotic-arm/
 ├── README.md                           # Flagship project documentation
 ├── DEVELOPMENT.md                      # Developer setup & build guidelines
-├── CONTRIBUTING.md                     # Community contribution guidelines
-├── CHANGELOG.md                        # Version history & releases
-├── SECURITY.md                         # Security policy & reporting
 ├── docs/                               # Architectural & media documentation
 │   ├── ARCHITECTURE.md                 # Detailed ROS 2 architecture & kinematics
-│   ├── TIMELINE.md                     # Roadmap & project timeline
 │   ├── front_gripper.jpeg              # Hardware photos
 │   ├── side_gripper.jpeg
 │   ├── side_rotate.jpeg
